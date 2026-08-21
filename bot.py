@@ -18,9 +18,9 @@ from PIL import Image, ImageDraw, ImageFont
 # НАСТРОЙКИ
 # ============================================================
 
-BOT_TOKEN = os.getenv("8816593001:AAE4YYYqWvSky4e1favng99p6RY_ASirYYw")
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 WEBHOOK_URL = os.getenv("WEBHOOK_URL")
-PORT = int(os.getenv("PORT", "8000"))
+PORT = int(os.getenv("PORT", "8080"))
 
 DB_NAME = "memes.db"
 
