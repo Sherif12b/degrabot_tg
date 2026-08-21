@@ -29,9 +29,22 @@ jobs:
         run: |
           echo "name=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/telegram-meme-bot:latest" >> "$GITHUB_OUTPUT"
 
-      - name: Build and Push
+      - name: Build image
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
           tags: ${{ steps.image.outputs.name }}
+
+      - name: Authenticate Yandex Cloud
+        uses: docker/login-action@v3
+        with:
+          registry: cr.yandex
+          username: json_key
+          password: ${{ secrets.YC_SA_KEY }}
+
+      - name: Push image to Yandex Container Registry
+        run: |
+          docker pull ${{ steps.image.outputs.name }}
+          docker tag ${{ steps.image.outputs.name }} cr.yandex/crprat490e5nskv09mnp/telegram-meme-bot:latest
+          docker push cr.yandex/crprat490e5nskv09mnp/telegram-meme-bot:latest
